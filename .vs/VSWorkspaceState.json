@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\classes",
+    "\\src\\app\\classes\\pages",
+    "\\src\\app\\classes\\pages\\class-list",
+    "\\src\\app\\core",
+    "\\src\\app\\courses",
+    "\\src\\app\\courses\\pages",
+    "\\src\\app\\courses\\pages\\course-list"
+  ],
+  "SelectedNode": "\\src\\app\\classes\\pages\\class-list\\class-list.component.html",
+  "PreviewInSolutionExplorer": false
+}

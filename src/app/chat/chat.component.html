@@ -1,0 +1,149 @@
+<div class="app-chat layout">
+    <aside class="notifications card">
+        <h5>
+            Notifications
+            <button class="small" (click)="loadNotifications()" title="Refresh notifications"
+                aria-label="Refresh notifications">⟳</button>
+        </h5>
+
+        <div *ngIf="loadingNotifications" class="loading-state">Loading...</div>
+        <div *ngIf="!loadingNotifications && notifications.length === 0" class="empty">No new notifications.</div>
+
+        <ul *ngIf="!loadingNotifications && notifications.length > 0" aria-live="polite">
+            <li *ngFor="let n of notifications" [class.unread]="!n.isRead" role="listitem">
+                <a class="notif-link" (click)="onNotificationClick(n)" tabindex="0"
+                    [attr.aria-label]="'Open notification from ' + (n.senderName || 'System')">
+                    <div class="notif-avatar" aria-hidden="true">
+                        {{ ((n.senderName || 'S').split(' ')[0].charAt(0)) + (((n.senderName || 'S').split(' ')[1]) ?
+                        (n.senderName || 'S').split(' ')[1].charAt(0) : '') }}
+                    </div>
+
+                    <div style="flex:1; min-width:0;">
+                        <div class="notif-header">
+                            <span class="notif-sender">{{ n.senderName || 'System' }}</span>
+                            <span class="notif-time">{{ n.createdAt | date:'shortTime' }}</span>
+                        </div>
+
+                        <div class="notif-body">
+                            <div class="notif-title" *ngIf="n.title">{{ n.title }}</div>
+                            <div class="notif-text">{{ n.body || n.message }}</div>
+                        </div>
+                    </div>
+                </a>
+
+                <div class="notif-meta">
+                    <button *ngIf="!n.isRead" (click)="markNotificationAsRead(n); $event.stopPropagation();"
+                        aria-label="Mark notification as read">Mark Read</button>
+                </div>
+            </li>
+        </ul>
+    </aside>
+
+    <aside class="conversations">
+        <h5>Conversations</h5>
+        <div class="search-box" *ngIf="showSearch">
+            <input name="studentSearch" type="text" [(ngModel)]="searchTerm" (input)="onSearchInput()"
+                placeholder="Search students..." />
+        </div>
+        <div class="student-search-results" *ngIf="searchTerm && searchResults.length > 0">
+            <ul>
+                <li *ngFor="let s of searchResults" (click)="selectStudent(s)">
+                    <span class="student-name">{{ s.name }}</span>
+                    <span class="student-email">{{ s.email }}</span>
+                </li>
+            </ul>
+        </div>
+        <div class="student-search-results" *ngIf="searchTerm && searchResults.length === 0 && searchError">
+            <div class="search-error">{{ searchError }}</div>
+        </div>
+        <div *ngIf="conversations.length === 0 && !searchTerm" class="empty">No conversations yet.</div>
+        <ul>
+            <li *ngFor="let c of displayedConversations" [class.active]="c.userId === receiverId"
+                (click)="selectConversation(c)">
+                <div class="convo-main">
+                    <div class="title">{{ c.userName }}</div>
+                    <div class="meta">
+                        <span class="preview">{{ c.lastMessage }}</span>
+                        <span class="time" *ngIf="c.lastMessageAt">{{ c.lastMessageAt | date:'shortTime' }}</span>
+                    </div>
+                </div>
+
+                <div class="context-menu" *ngIf="menuOpenFor === c.userId" (click)="$event.stopPropagation()">
+                    <button (click)="viewConversationDetails(c)">View Profile</button>
+                    <button (click)="editConversation(c)">Edit Contact</button>
+                    <button (click)="closeConversationMenu()">Close</button>
+                </div>
+            </li>
+        </ul>
+    </aside>
+
+    <section class="chat-area">
+        <div class="header">
+            <h4>{{ selectedConversation?.userName || 'Select a Conversation' }}</h4>
+            <small *ngIf="isTyping" class="typing-indicator">typing...</small>
+            <small *ngIf="loading">Loading history...</small>
+        </div>
+        <div *ngIf="error" class="error">{{ error }}</div>
+        <div class="messages" *ngIf="!loading">
+            <div *ngFor="let m of messages" class="message" [class.mine]="m.senderId === senderId"
+                [class.highlight]="m.id === highlightedMessageId" [attr.data-message-id]="m.id">
+                <div *ngIf="m.replyTo" class="reply-block">
+                    <div class="reply-sender">{{ m.replyTo.senderName || 'Unknown' }}</div>
+                    <div class="reply-text">{{ m.replyTo.message }}</div>
+                </div>
+
+                <div class="message-content">
+                    <div *ngIf="editingMessageId !== m.id; else editTpl" class="text">{{ m.message }}</div>
+                    <ng-template #editTpl>
+                        <form class="edit-form" (ngSubmit)="submitEditMessage(m)">
+                            <input [(ngModel)]="editDraft" name="editDraft-{{m.id}}"
+                                (keydown.escape)="cancelEditMessage()" />
+                            <button type="submit">Save</button>
+                            <button type="button" (click)="cancelEditMessage()">Cancel</button>
+                        </form>
+                    </ng-template>
+
+                    <div class="message-meta">
+                        <span class="time">{{ m.sentAt | date:'shortTime' }}</span>
+                        <div class="status-icons" *ngIf="m.senderId === senderId">
+                            <span *ngIf="m.status === 'sending'" title="Sending...">🕒</span>
+                            <span *ngIf="m.status === 'failed'" title="Failed to send" class="error-icon">❌</span>
+                            <span *ngIf="m.isRead && m.status === 'sent'" title="Read">✔️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-actions">
+                    <button class="action-trigger" (click)="openMessageMenu(m, $event)">⋮</button>
+                    <div class="context-menu message-menu" *ngIf="messageMenuFor === m.id"
+                        (click)="$event.stopPropagation()">
+                        <button (click)="quoteMessage(m)">Reply</button>
+                        <ng-container *ngIf="m.senderId === senderId">
+                            <button (click)="startEditMessage(m)" [disabled]="m.status === 'sending'">Edit</button>
+                            <button (click)="confirmDeleteMessage(m)">Delete</button>
+                        </ng-container>
+                        <button (click)="viewMessageInfo(m)">Info</button>
+                        <button (click)="closeMessageMenu()">Close</button>
+                    </div>
+                </div>
+            </div>
+            <div #messagesEnd></div>
+            <div *ngIf="messages.length === 0 && !loading" class="empty">No messages yet.</div>
+        </div>
+
+        <form class="composer" (ngSubmit)="send()" autocomplete="off" novalidate>
+            <div *ngIf="quotedMessage" class="quote-preview">
+                <div class="quote-content">
+                    <div class="quote-header">Replying to {{ quotedMessage.senderId === senderId ? 'You' :
+                        selectedConversation?.userName }}</div>
+                    <div class="quote-body">{{ quotedMessage.message }}</div>
+                </div>
+                <button type="button" class="cancel-quote" (click)="cancelQuote()">×</button>
+            </div>
+            <input #composerInput name="draft" type="text" [(ngModel)]="draft" placeholder="Type a message..."
+                [disabled]="!receiverId || sending" />
+            <button type="submit" [disabled]="!receiverId || !draft.trim() || sending">{{ sending ? 'Sending...' :
+                'Send' }}</button>
+        </form>
+    </section>
+</div>

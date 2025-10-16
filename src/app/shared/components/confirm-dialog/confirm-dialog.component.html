@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+<mat-dialog-content>
+    <p>{{ data.message }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()">{{ cancelLabel }}</button>
+    <button mat-flat-button color="primary" type="submit" (click)="onConfirm()">
+        {{ confirmLabel }}
+    </button>
+</mat-dialog-actions>

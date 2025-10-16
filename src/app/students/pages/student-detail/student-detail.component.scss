@@ -1,0 +1,221 @@
+:host {
+    --primary-color: #4f46e5;
+    --primary-color-light: #e0e7ff;
+    --text-color-dark: #111827;
+    --text-color-medium: #4b5563;
+    --text-color-light: #9ca3af;
+    --background-color-page: #f9fafb;
+    --background-color-card: #ffffff;
+    --border-color: #e5e7eb;
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+}
+
+.student-profile-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: var(--background-color-page);
+}
+
+/* --- Header --- */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-color-dark);
+}
+
+.page-heading p {
+    margin: 0.25rem 0 0;
+    color: var(--text-color-medium);
+}
+
+/* --- Loading & Error States --- */
+.loading-container,
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    text-align: center;
+    background-color: var(--background-color-card);
+    border-radius: 12px;
+}
+
+/* --- Main Profile Layout --- */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+/* --- Sidebar Profile Card --- */
+.profile-sidebar .profile-card {
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 0;
+    position: sticky;
+    top: 2rem;
+}
+
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-avatar-wrapper {
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, var(--primary-color), #a855f7);
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--background-color-card);
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-color-dark);
+}
+
+.profile-email {
+    font-size: 0.95rem;
+    color: var(--text-color-medium);
+    margin: 0.25rem 0 1rem;
+}
+
+.profile-actions {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.action-button {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.75rem 1rem !important;
+}
+
+/* --- Main Tabbed Content --- */
+.profile-main .mat-mdc-tab-group {
+    border-radius: 12px;
+    background-color: var(--background-color-card);
+    box-shadow: var(--card-shadow);
+}
+
+.tab-content {
+    padding: 2rem;
+}
+
+.details-section {
+    margin-bottom: 2.5rem;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color-dark);
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.details-list li {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 0.875rem;
+    color: var(--text-color-medium);
+    margin-bottom: 0.25rem;
+}
+
+.detail-value {
+    font-size: 1rem;
+    color: var(--text-color-dark);
+    font-weight: 500;
+}
+
+.detail-value .mat-mdc-chip {
+    background-color: var(--primary-color-light);
+    color: var(--primary-color);
+}
+
+/* --- Enrolled Courses Tab --- */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.course-card {
+    box-shadow: none !important;
+    border: 1px solid var(--border-color);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--card-shadow) !important;
+    }
+}
+
+.course-avatar {
+    background-color: var(--primary-color-light);
+    color: var(--primary-color);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-sidebar .profile-card {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .student-profile-page {
+        padding: 1rem;
+    }
+
+    .details-list {
+        grid-template-columns: 1fr;
+    }
+}

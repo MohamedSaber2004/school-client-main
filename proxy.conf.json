@@ -1,0 +1,15 @@
+{
+    "/api": {
+        "target": "https://localhost:7208",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    },
+    "/chathub": {
+        "target": "https://localhost:7208",
+        "ws": true,
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    }
+}

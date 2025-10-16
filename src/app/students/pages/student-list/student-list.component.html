@@ -1,0 +1,218 @@
+<div class="student-list">
+    <!-- Student View: Profile Card -->
+    <div *ngIf="isStudent()" class="student-profile">
+        <header class="student-profile__header">
+            <div class="student-profile__heading">
+                <h1>My Profile</h1>
+                <p>View your student information and class details.</p>
+            </div>
+        </header>
+
+        <div *ngIf="isLoading()" class="loading-container">
+            <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+            <p>Loading your profile...</p>
+        </div>
+
+        <mat-card *ngIf="!isLoading() && !hasError() && students().length > 0" class="profile-card">
+            <mat-card-header>
+                <div mat-card-avatar class="profile-avatar">
+                    <mat-icon>person</mat-icon>
+                </div>
+                <mat-card-title>{{ students()[0].name }}</mat-card-title>
+                <mat-card-subtitle>Student Profile</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+                <div class="profile-details">
+                    <div class="detail-row">
+                        <mat-icon class="detail-icon">badge</mat-icon>
+                        <div class="detail-content">
+                            <span class="detail-label">Student ID</span>
+                            <span class="detail-value">{{ students()[0].id }}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <mat-icon class="detail-icon">person</mat-icon>
+                        <div class="detail-content">
+                            <span class="detail-label">Full Name</span>
+                            <span class="detail-value">{{ students()[0].name }}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <mat-icon class="detail-icon">email</mat-icon>
+                        <div class="detail-content">
+                            <span class="detail-label">Email Address</span>
+                            <span class="detail-value">
+                                <a [href]="'mailto:' + students()[0].email" class="email-link">
+                                    {{ students()[0].email }}
+                                </a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <mat-icon class="detail-icon">school</mat-icon>
+                        <div class="detail-content">
+                            <span class="detail-label">Class</span>
+                            <span class="detail-value">{{ students()[0].className || 'Not assigned' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </mat-card-content>
+
+            <mat-card-actions align="end">
+                <button mat-stroked-button color="primary" (click)="onRefresh()">
+                    <mat-icon>refresh</mat-icon>
+                    Refresh
+                </button>
+            </mat-card-actions>
+        </mat-card>
+
+        <div *ngIf="!isLoading() && hasError()" class="error-state">
+            <mat-icon>error_outline</mat-icon>
+            <h3>We couldn't load your profile</h3>
+            <p>Check your network connection and try again.</p>
+            <button mat-stroked-button color="primary" type="button" (click)="onRefresh()">
+                Retry
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin/Teacher View: Table with Filters -->
+    <div *ngIf="!isStudent()">
+        <header class="student-list__header">
+            <div class="student-list__heading">
+                <h1>Students</h1>
+                <p>Browse and manage the students enrolled across your classes.</p>
+            </div>
+        </header>
+
+        <form [formGroup]="filtersForm" class="student-list__filters" autocomplete="off">
+            <mat-form-field appearance="outline" class="filters__field filters__field--grow">
+                <mat-label>Search</mat-label>
+                <input matInput formControlName="searchTerm" placeholder="Search by name or email" autocomplete="off" />
+                <button mat-icon-button matSuffix type="button" aria-label="Clear search"
+                    *ngIf="filtersForm.getRawValue().searchTerm" (click)="filtersForm.patchValue({ searchTerm: '' })">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filters__field">
+                <mat-label>Class</mat-label>
+                <mat-select formControlName="classId" placeholder="All classes">
+                    <mat-option value="">All classes</mat-option>
+                    <mat-option *ngFor="let schoolClass of classes()" [value]="schoolClass.id">
+                        {{ schoolClass.name }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filters__field">
+                <mat-label>Sort</mat-label>
+                <mat-select formControlName="sortingOption">
+                    <mat-option value="">Default</mat-option>
+                    <mat-option value="1">Name (A-Z)</mat-option>
+                    <mat-option value="2">Name (Z-A)</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <div class="filters__buttons">
+                <button mat-stroked-button type="button" color="primary" (click)="loadStudents()"
+                    [disabled]="isLoading()">
+                    <mat-icon>refresh</mat-icon>
+                    <span>Refresh</span>
+                </button>
+                <button mat-button type="button" (click)="onClearFilters()" [disabled]="isLoading()">
+                    Clear
+                </button>
+            </div>
+        </form>
+
+        <section class="student-list__table" *ngIf="!hasError(); else errorState">
+            <div class="table-wrapper">
+                <div class="table-wrapper__overlay" *ngIf="isLoading()">
+                    <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+                </div>
+
+                <table mat-table [dataSource]="students()" class="mat-elevation-z1">
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef>Name</th>
+                        <td mat-cell *matCellDef="let student">
+                            <div class="cell-primary">
+                                <mat-icon>person</mat-icon>
+                                <div>
+                                    <span class="cell-primary__title">{{ student.name }}</span>
+                                    <span class="cell-primary__subtitle">ID: {{ student.id }}</span>
+                                </div>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef>Email</th>
+                        <td mat-cell *matCellDef="let student">
+                            <a class="link" [href]="'mailto:' + student.email">{{ student.email }}</a>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="className">
+                        <th mat-header-cell *matHeaderCellDef>Class</th>
+                        <td mat-cell *matCellDef="let student">
+                            {{ student.className || '—' }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef class="actions-column">Actions</th>
+                        <td mat-cell *matCellDef="let student" class="actions-column">
+                            <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Actions"
+                                matTooltip="Actions">
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+                            <mat-menu #menu="matMenu">
+                                <button mat-menu-item (click)="onViewStudent(student)">
+                                    <mat-icon>visibility</mat-icon>
+                                    <span>View Details</span>
+                                </button>
+                                <button mat-menu-item (click)="onEditStudent(student)" *ngIf="isAdmin()">
+                                    <mat-icon>edit</mat-icon>
+                                    <span>Edit</span>
+                                </button>
+                                <button mat-menu-item (click)="onDeleteStudent(student)" *ngIf="isAdmin()">
+                                    <mat-icon color="warn">delete</mat-icon>
+                                    <span>Delete</span>
+                                </button>
+                            </mat-menu>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns; trackBy: trackStudentBy"></tr>
+                </table>
+
+                <div class="empty-state" *ngIf="!isLoading() && students().length === 0">
+                    <mat-icon>group_off</mat-icon>
+                    <h3>No students found</h3>
+                    <p>Try adjusting your filters or add a new student.</p>
+                </div>
+            </div>
+
+            <mat-paginator [length]="totalItems()" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+                [pageSizeOptions]="pageSizeOptions" (page)="onPageChange($event)"
+                aria-label="Student pagination"></mat-paginator>
+        </section>
+
+        <ng-template #errorState>
+            <div class="error-state">
+                <mat-icon>error_outline</mat-icon>
+                <h3>We couldn't load students</h3>
+                <p>Check your network connection and try again.</p>
+                <button mat-stroked-button color="primary" type="button" (click)="onRefresh()">
+                    Retry
+                </button>
+            </div>
+        </ng-template>
+    </div>
+</div>

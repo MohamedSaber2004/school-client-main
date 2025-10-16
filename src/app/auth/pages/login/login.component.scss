@@ -1,0 +1,46 @@
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #eef2ff, #f5f5f5);
+}
+
+mat-card {
+    width: min(100%, 420px);
+    box-shadow: 0 16px 40px rgba(64, 78, 237, 0.12);
+    border-radius: 1.25rem;
+}
+
+.auth-form {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1rem 1.5rem;
+}
+
+.error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #c62828;
+    font-weight: 500;
+}
+
+.switch {
+    margin: 0;
+    text-align: center;
+    color: rgba(0, 0, 0, 0.7);
+
+    a {
+        font-weight: 600;
+        color: #3f51b5;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

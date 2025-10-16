@@ -1,0 +1,201 @@
+:host {
+    --primary-color: #4f46e5;
+    --primary-color-light: #ede9fe;
+    --text-color-dark: #1f2937;
+    --text-color-medium: #6b7280;
+    --text-color-light: #9ca3af;
+    --background-color: #f9fafb;
+    --border-color: #e5e7eb;
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.course-detail-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: #ffffff;
+}
+
+/* --- Header --- */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-color-dark);
+}
+
+.page-heading p {
+    margin: 0.25rem 0 0;
+    color: var(--text-color-medium);
+}
+
+/* --- Loading & Error States --- */
+.loading-container,
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+.error-state mat-icon {
+    font-size: 4rem;
+    width: 4rem;
+    height: 4rem;
+    color: var(--text-color-light);
+    margin-bottom: 1rem;
+}
+
+.error-state h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.error-state button {
+    margin-top: 1.5rem;
+}
+
+/* --- Course Hero Section --- */
+.course-hero {
+    background: linear-gradient(110deg, var(--primary-color) 0%, #7c3aed 100%);
+    color: #ffffff;
+    padding: 3rem 2.5rem;
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+}
+
+.course-hero .mat-mdc-chip {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.course-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1rem 0 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.course-tagline {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 700px;
+}
+
+/* --- Two-Column Layout --- */
+.details-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2.5rem;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.content-section .section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-color-dark);
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.description-text {
+    line-height: 1.7;
+    color: var(--text-color-medium);
+}
+
+/* --- Sidebar Info Card --- */
+.info-card {
+    position: sticky;
+    top: 2rem;
+    box-shadow: var(--card-shadow);
+    border-radius: 12px;
+}
+
+.details-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.details-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-color-medium);
+}
+
+.details-list mat-icon {
+    color: var(--primary-color);
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0 1rem 1rem !important;
+}
+
+.enroll-button {
+    width: 100%;
+    padding: 1.5rem 0 !important;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 0;
+    border-radius: 8px !important;
+}
+
+/* --- Material Component Overrides --- */
+.mat-mdc-card-content {
+    padding: 1rem;
+}
+
+.mat-expansion-panel {
+    box-shadow: none !important;
+    border: 1px solid var(--border-color);
+    border-radius: 8px !important;
+    background-color: var(--background-color);
+    margin-bottom: 1rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .course-detail-page {
+        padding: 1rem;
+    }
+
+    .course-hero {
+        padding: 2rem 1.5rem;
+    }
+
+    .course-title {
+        font-size: 2rem;
+    }
+}

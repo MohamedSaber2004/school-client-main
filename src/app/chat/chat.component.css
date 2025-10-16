@@ -1,0 +1,480 @@
+:host {
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+
+:host ::ng-deep .notifications.card {
+    --bg: linear-gradient(180deg, #ffffff, #fbfbfd);
+    --accent: linear-gradient(90deg, #6a87ff, #00c9a7);
+    --muted: #7b7f87;
+    --surface: #fff;
+    --border: rgba(99, 102, 241, 0.08);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(30, 35, 60, 0.06);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bg);
+}
+
+:host ::ng-deep .notifications h5 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    color: #111827;
+}
+
+:host ::ng-deep .notifications .small {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+:host ::ng-deep .notifications .small:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.08);
+}
+
+:host ::ng-deep .loading-state,
+:host ::ng-deep .empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 8px 4px;
+    text-align: center;
+}
+
+:host ::ng-deep .notifications ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow: auto;
+}
+
+:host ::ng-deep .notifications li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    transition: background .12s ease, transform .08s ease;
+    background: linear-gradient(180deg, rgba(250, 250, 253, 0.6), rgba(255, 255, 255, 0.4));
+    cursor: pointer;
+    border: 1px solid rgba(15, 23, 42, 0.03);
+}
+
+:host ::ng-deep .notifications li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(13, 52, 100, 0.04);
+}
+
+:host ::ng-deep .notifications li.unread {
+    box-shadow: 0 6px 16px rgba(106, 135, 255, 0.08);
+    border-left: 4px solid rgba(106, 135, 255, 0.9);
+}
+
+:host ::ng-deep .notif-link {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+}
+
+:host ::ng-deep .notif-avatar {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: inline-grid;
+    place-items: center;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    box-shadow: 0 4px 12px rgba(72, 88, 223, 0.12);
+    font-size: 14px;
+}
+
+:host ::ng-deep .notif-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: baseline;
+    width: 100%;
+}
+
+:host ::ng-deep .notif-sender {
+    font-weight: 600;
+    color: #0f1724;
+    font-size: 13px;
+}
+
+:host ::ng-deep .notif-time {
+    color: var(--muted);
+    font-size: 12px;
+    flex: 0 0 auto;
+}
+
+:host ::ng-deep .notif-body {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+:host ::ng-deep .notif-title {
+    font-size: 13px;
+    color: #111827;
+    font-weight: 600;
+}
+
+:host ::ng-deep .notif-text {
+    font-size: 12px;
+    color: #374151;
+    opacity: 0.92;
+    max-height: 3.3em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+:host ::ng-deep .notif-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-left: auto;
+    align-items: flex-end;
+    flex: 0 0 auto;
+}
+
+:host ::ng-deep .notif-meta button {
+    background: transparent;
+    border: none;
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+:host ::ng-deep .notif-meta button:hover {
+    background: rgba(37, 99, 235, 0.06);
+}
+
+/* small screen adjustments */
+@media (max-width: 720px) {
+    :host ::ng-deep .notifications ul {
+        max-height: 220px;
+    }
+
+    :host ::ng-deep .notif-avatar {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+.app-chat {
+    display: grid;
+    grid-template-columns: 280px 340px 1fr;
+    gap: 18px;
+    height: calc(100vh - 64px);
+    padding: 18px;
+    box-sizing: border-box;
+    background: #f5f7fb;
+}
+
+/* Notifications column */
+.app-chat .notifications {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    overflow: auto;
+}
+
+.app-chat .notifications h5 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+}
+
+.app-chat .notifications ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.app-chat .notifications li {
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer
+}
+
+.app-chat .notifications li.unread {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.06), transparent);
+}
+
+.app-chat .notifications .notif-body {
+    font-size: 13px;
+    color: #0f172a;
+}
+
+.app-chat .notifications .notif-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.app-chat .notifications button {
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: none;
+    background: #eef2ff;
+    cursor: pointer
+}
+
+/* Conversations column */
+.app-chat .conversations {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-chat .conversations h5 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.app-chat .conversations .search-box input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #e6eef6
+}
+
+.app-chat .conversations ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+    flex: 1;
+    overflow: auto
+}
+
+.app-chat .conversations li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer
+}
+
+.app-chat .conversations li:hover {
+    background: #f8fafc
+}
+
+.app-chat .conversations li.active {
+    background: linear-gradient(90deg, rgba(79, 70, 229, 0.06), transparent)
+}
+
+.app-chat .conversations .title {
+    font-weight: 600;
+    font-size: 14px
+}
+
+.app-chat .conversations .meta {
+    color: #64748b;
+    font-size: 12px
+}
+
+/* Chat area */
+.app-chat .chat-area {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04)
+}
+
+.app-chat .chat-area .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px
+}
+
+.app-chat .chat-area .header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600
+}
+
+.typing-indicator {
+    color: #6b7280;
+    font-style: italic
+}
+
+.error {
+    color: #be123c;
+    background: #fff0f0;
+    padding: 8px;
+    border-radius: 8px
+}
+
+.app-chat .messages {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 8px
+}
+
+.app-chat .message {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.app-chat .message.highlight {
+    animation: fadeIn 220ms ease-out;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+    border-radius: 10px;
+    border: 1px solid rgba(99, 102, 241, 0.12);
+}
+
+.app-chat .message .message-content {
+    max-width: 74%;
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03)
+}
+
+.app-chat .message.mine {
+    justify-content: flex-end
+}
+
+.app-chat .message.mine .message-content {
+    background: linear-gradient(90deg, #6366f1, #7c3aed);
+    color: #fff
+}
+
+.app-chat .reply-block {
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 6px
+}
+
+.app-chat .message-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #64748b
+}
+
+.app-chat .message-actions {
+    display: flex;
+    align-items: center
+}
+
+.context-menu {
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    position: relative
+}
+
+/* Composer */
+.app-chat .composer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-top: 10px
+}
+
+.app-chat .composer input[name="draft"] {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #e6eef6
+}
+
+.app-chat .composer button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #6366f1;
+    color: #fff
+}
+
+.app-chat .composer button[disabled] {
+    background: #c7c7d6
+}
+
+/* Small utilities */
+.empty {
+    color: #9ca3af;
+    text-align: center;
+    padding: 1rem
+}
+
+@media (max-width:1100px) {
+    .app-chat {
+        grid-template-columns: 1fr 340px;
+    }
+
+    .app-chat .notifications {
+        display: none
+    }
+}
+
+@media (max-width:700px) {
+    .app-chat {
+        grid-template-columns: 1fr;
+        height: auto
+    }
+
+    .app-chat .conversations {
+        order: 2
+    }
+
+    .app-chat .chat-area {
+        order: 1
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}

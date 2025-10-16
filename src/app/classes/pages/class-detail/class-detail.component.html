@@ -1,0 +1,81 @@
+<div class="class-dashboard-page">
+    <div class="page-header">
+        <button mat-icon-button (click)="onBack()" aria-label="Go back">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="page-heading">
+            <h1>Class Dashboard</h1>
+            <p>Manage students, view courses, and track class performance.</p>
+        </div>
+    </div>
+
+    <div *ngIf="isLoading()" class="loading-container">
+        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+        <p>Loading class dashboard...</p>
+    </div>
+
+    <div *ngIf="hasError() && !isLoading()" class="error-state">
+        <mat-icon>cloud_off</mat-icon>
+        <h3>Could Not Load Class Data</h3>
+        <p>There was an issue retrieving the class details. Please try again.</p>
+        <button mat-stroked-button color="primary" type="button" (click)="onRefresh()">
+            <mat-icon>refresh</mat-icon>
+            Retry
+        </button>
+    </div>
+
+    <div *ngIf="!isLoading() && !hasError() && schoolClass()" class="dashboard-content">
+        <div class="dashboard-header">
+            <div class="class-title-section">
+                <span class="eyebrow-title">Class</span>
+                <h2 class="class-name">{{ schoolClass()?.name }}</h2>
+                <div class="teacher-info">
+                    <mat-icon>person</mat-icon>
+                    <span>Taught by <strong>{{ schoolClass()?.teacherName || 'Not Assigned' }}</strong></span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button mat-flat-button color="primary" *ngIf="isAdminOrTeacher" (click)="onEdit()">
+                    <mat-icon>edit</mat-icon>
+                    Edit Class
+                </button>
+                <button mat-stroked-button color="warn" *ngIf="isAdminOrTeacher" (click)="onDelete()">
+                    <mat-icon>delete</mat-icon>
+                    Remove Class
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <mat-card class="stat-card">
+                <div class="stat-icon-wrapper students">
+                    <mat-icon>groups</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-value">28</p>
+                    <p class="stat-label">Enrolled Students</p>
+                </div>
+            </mat-card>
+            <mat-card class="stat-card">
+                <div class="stat-icon-wrapper courses">
+                    <mat-icon>book</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-value">6</p>
+                    <p class="stat-label">Associated Courses</p>
+                </div>
+            </mat-card>
+            <mat-card class="stat-card">
+                <div class="stat-icon-wrapper performance">
+                    <mat-icon>trending_up</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-value">88%</p>
+                    <p class="stat-label">Avg. Performance</p>
+                </div>
+            </mat-card>
+        </div>
+
+
+    </div>
+</div>

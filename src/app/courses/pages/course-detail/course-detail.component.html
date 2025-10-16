@@ -1,0 +1,110 @@
+<div class="course-detail-page">
+    <div class="page-header">
+        <button mat-icon-button (click)="onBack()" aria-label="Go back">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="page-heading">
+            <h1>Course Overview</h1>
+            <p>Dive deep into the course structure, curriculum, and details.</p>
+        </div>
+    </div>
+
+    <div *ngIf="isLoading()" class="loading-container">
+        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+        <p>Fetching course details...</p>
+    </div>
+
+    <div *ngIf="hasError() && !isLoading()" class="error-state">
+        <mat-icon>cloud_off</mat-icon>
+        <h3>Oops! Something went wrong.</h3>
+        <p>We couldn't retrieve the course details. Please check your connection and try again.</p>
+        <button mat-stroked-button color="primary" type="button" (click)="onRefresh()">
+            <mat-icon>refresh</mat-icon>
+            Retry
+        </button>
+    </div>
+
+    <div *ngIf="!isLoading() && !hasError() && course()" class="course-content">
+        <header class="course-hero">
+            <h2 class="course-title">{{ course()?.name }}</h2>
+            <p class="course-tagline">
+                Master the fundamentals and advance your skills with our comprehensive curriculum.
+            </p>
+        </header>
+
+        <div class="details-layout">
+            <main class="main-content">
+                <section class="content-section">
+                    <h3 class="section-title">About This Course</h3>
+                    <p class="description-text" *ngIf="course()?.description; else noDescription">
+                        {{ course()?.description }}
+                    </p>
+                    <ng-template #noDescription>
+                        <p class="text-muted">No detailed description is available for this course.</p>
+                    </ng-template>
+                </section>
+
+                <section class="content-section">
+                    <h3 class="section-title">Curriculum</h3>
+                    <mat-accordion>
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>Module 1: Introduction</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p>This is the detailed content for the first module.</p>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>Module 2: Core Concepts</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p>Exploring the fundamental principles and theories.</p>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </section>
+            </main>
+
+            <aside class="sidebar-info">
+                <mat-card class="info-card">
+                    <mat-card-content>
+                        <ul class="details-list">
+                            <li>
+                                <mat-icon>person_outline</mat-icon>
+                                <strong>Instructor:</strong>
+                                <span>Dr. Alex Morgan</span>
+                            </li>
+                            <li>
+                                <mat-icon>schedule</mat-icon>
+                                <strong>Duration:</strong>
+                                <span>8 Weeks</span>
+                            </li>
+                            <li>
+                                <mat-icon>bar_chart</mat-icon>
+                                <strong>Level:</strong>
+                                <span>Beginner</span>
+                            </li>
+                            <li>
+                                <mat-icon>translate</mat-icon>
+                                <strong>Language:</strong>
+                                <span>English</span>
+                            </li>
+                            <li>
+                                <mat-icon>card_membership</mat-icon>
+                                <strong>Certificate:</strong>
+                                <span>Included</span>
+                            </li>
+                        </ul>
+                    </mat-card-content>
+                    <mat-card-actions class="card-actions">
+                        <button mat-flat-button color="primary" class="enroll-button">ENROLL NOW</button>
+                        <button mat-button *ngIf="isAdminOrTeacher" (click)="onEdit()">
+                            <mat-icon>edit</mat-icon> Edit Course
+                        </button>
+                        <button mat-button color="warn" *ngIf="isAdmin" (click)="onDelete()">
+                            <mat-icon>delete_outline</mat-icon> Delete Course
+                        </button>
+                    </mat-card-actions>
+                </mat-card>
+            </aside>
+        </div>
+    </div>
+</div>

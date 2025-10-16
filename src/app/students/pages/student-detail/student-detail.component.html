@@ -1,0 +1,121 @@
+<div class="student-profile-page">
+    <div class="page-header">
+        <button mat-icon-button (click)="onBack()" aria-label="Go back">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="page-heading">
+            <h1>Student Profile</h1>
+            <p>A comprehensive overview of the student's academic journey.</p>
+        </div>
+    </div>
+
+    <div *ngIf="isLoading()" class="loading-container">
+        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+        <p>Fetching student profile...</p>
+    </div>
+
+    <div *ngIf="hasError() && !isLoading()" class="error-state">
+        <mat-icon>sentiment_very_dissatisfied</mat-icon>
+        <h3>Oops! Profile Not Found.</h3>
+        <p>We couldn't retrieve the student's details. Please try again later.</p>
+        <button mat-stroked-button color="primary" type="button" (click)="onRefresh()">
+            <mat-icon>refresh</mat-icon>
+            Retry
+        </button>
+    </div>
+
+    <div *ngIf="!isLoading() && !hasError() && student()" class="profile-layout">
+        <aside class="profile-sidebar">
+            <mat-card class="profile-card">
+                <div class="profile-header">
+                    <h2 class="profile-name">{{ student()?.name }}</h2>
+                    <p class="profile-email">{{ student()?.email }}</p>
+                    <mat-chip-listbox>
+                        <mat-chip-option color="accent" selected>Active Student</mat-chip-option>
+                    </mat-chip-listbox>
+                </div>
+                <mat-card-content class="profile-actions">
+                    <button mat-flat-button color="primary" class="action-button" (click)="onSendMessage()">
+                        <mat-icon>chat_bubble_outline</mat-icon>
+                        Send Message
+                    </button>
+                    <button mat-button class="action-button" *ngIf="isAdmin()" (click)="onEdit()">
+                        <mat-icon>edit</mat-icon>
+                        Edit Profile
+                    </button>
+                    <button mat-button color="warn" class="action-button" *ngIf="isAdmin()" (click)="onDelete()">
+                        <mat-icon>delete_outline</mat-icon>
+                        Delete Student
+                    </button>
+                </mat-card-content>
+            </mat-card>
+        </aside>
+
+        <main class="profile-main">
+            <mat-tab-group animationDuration="0ms">
+                <mat-tab label="Overview">
+                    <div class="tab-content">
+                        <div class="details-section">
+                            <h3 class="section-title">Personal Information</h3>
+                            <ul class="details-list">
+                                <li>
+                                    <span class="detail-label">Student ID</span>
+                                    <span class="detail-value">{{ student()?.id }}</span>
+                                </li>
+                                <li>
+                                    <span class="detail-label">Full Name</span>
+                                    <span class="detail-value">{{ student()?.name }}</span>
+                                </li>
+                                <li>
+                                    <span class="detail-label">Email Address</span>
+                                    <span class="detail-value email-link">{{ student()?.email }}</span>
+                                </li>
+                                <li>
+                                    <span class="detail-label">Enrollment Date</span>
+                                    <span class="detail-value">October 15, 2025</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="details-section">
+                            <h3 class="section-title">Academic Details</h3>
+                            <ul class="details-list">
+                                <li>
+                                    <span class="detail-label">Current Class</span>
+                                    <span class="detail-value">
+                                        <mat-chip *ngIf="student()?.className">{{ student()?.className }}</mat-chip>
+                                        <span *ngIf="!student()?.className" class="text-muted">Not assigned</span>
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="detail-label">Overall GPA</span>
+                                    <span class="detail-value">3.8 / 4.0</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </mat-tab>
+
+                <mat-tab label="Enrolled Courses">
+                    <div class="tab-content">
+                        <div class="courses-grid">
+                            <mat-card class="course-card">
+                                <mat-card-header>
+                                    <div mat-card-avatar class="course-avatar"><mat-icon>science</mat-icon></div>
+                                    <mat-card-title>Advanced Chemistry</mat-card-title>
+                                    <mat-card-subtitle>Grade: A-</mat-card-subtitle>
+                                </mat-card-header>
+                            </mat-card>
+                            <mat-card class="course-card">
+                                <mat-card-header>
+                                    <div mat-card-avatar class="course-avatar"><mat-icon>calculate</mat-icon></div>
+                                    <mat-card-title>Calculus II</mat-card-title>
+                                    <mat-card-subtitle>Grade: B+</mat-card-subtitle>
+                                </mat-card-header>
+                            </mat-card>
+                        </div>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </main>
+    </div>
+</div>

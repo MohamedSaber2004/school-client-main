@@ -1,0 +1,219 @@
+:host {
+    --primary-color: #4f46e5;
+    --text-color-dark: #111827;
+    --text-color-medium: #4b5563;
+    --text-color-light: #9ca3af;
+    --background-color-page: #f9fafb;
+    --background-color-card: #ffffff;
+    --border-color: #e5e7eb;
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+}
+
+.class-dashboard-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* --- Header --- */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-color-dark);
+}
+
+.page-heading p {
+    margin: 0.25rem 0 0;
+    color: var(--text-color-medium);
+}
+
+/* --- Loading & Error States --- */
+.loading-container,
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+/* --- Dashboard Header --- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    background-color: var(--background-color-card);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 2rem;
+}
+
+.eyebrow-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.class-name {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0.25rem 0 0.5rem;
+    color: var(--text-color-dark);
+}
+
+.teacher-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-color-medium);
+    font-size: 0.95rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* --- Stats Grid --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem !important;
+    border-radius: 12px !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.stat-icon-wrapper {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+    }
+
+    &.students {
+        background-color: #e0e7ff;
+        color: #4338ca;
+    }
+
+    &.courses {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    &.performance {
+        background-color: #feefc3;
+        color: #f59e0b;
+    }
+}
+
+.stat-content {
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-color-dark);
+        margin: 0;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: var(--text-color-medium);
+        margin: 0;
+    }
+}
+
+/* --- Content Cards (Roster, etc.) --- */
+.content-card {
+    border-radius: 12px !important;
+    box-shadow: var(--card-shadow) !important;
+    padding: 1.5rem !important;
+}
+
+.mat-mdc-card-header {
+    padding: 0 0 1.5rem 0 !important;
+}
+
+.mat-mdc-card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.table-container {
+    padding: 0 !important;
+}
+
+.student-table {
+    width: 100%;
+}
+
+.mat-mdc-header-cell {
+    color: var(--text-color-medium);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.mat-mdc-cell {
+    color: var(--text-color-dark);
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+    background-color: var(--background-color-page);
+}
+
+.empty-table-message {
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-color-light);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .header-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .class-dashboard-page {
+        padding: 1rem;
+    }
+
+    .dashboard-header {
+        padding: 1.5rem;
+    }
+}

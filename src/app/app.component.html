@@ -1,0 +1,48 @@
+@if (showShell()) {
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav #drawer class="layout-sidenav" mode="side" [opened]="isAuthenticated()">
+    <div class="brand">
+      <mat-icon>school</mat-icon>
+      <span>{{ appTitle }}</span>
+    </div>
+    <mat-divider class="divider"></mat-divider>
+
+    <mat-nav-list>
+      @for (item of getVisibleNavItems(); track item.route) {
+      <a mat-list-item [routerLink]="item.route" routerLinkActive="active" (click)="drawer.close()">
+        <mat-icon class="list-icon">{{ item.icon }}</mat-icon>
+        <span class="list-label">{{ item.label }}</span>
+      </a>
+      }
+      <!-- Chat link -->
+      <a mat-list-item [routerLink]="'/chat'" routerLinkActive="active" (click)="drawer.close()">
+        <mat-icon class="list-icon">chat</mat-icon>
+        <span class="list-label">Chat</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="topbar">
+      <button type="button" mat-icon-button class="menu-button" (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="topbar-title">{{ appTitle }}</span>
+      <span class="spacer"></span>
+      @if (isAuthenticated()) {
+      <span class="user-role-badge">{{ userRole() }}</span>
+      <button mat-stroked-button color="accent" (click)="onLogout()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign out</span>
+      </button>
+      }
+    </mat-toolbar>
+
+    <section class="content">
+      <router-outlet />
+    </section>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+} @else {
+<router-outlet />
+}

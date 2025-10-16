@@ -1,0 +1,119 @@
+<div class="course-list">
+    <header class="course-list__header">
+        <div class="course-list__heading">
+            <h1>Courses</h1>
+            <p>Browse and explore all available courses in the curriculum.</p>
+        </div>
+        <button mat-flat-button color="primary" type="button" (click)="onCreateCourse()" *ngIf="isAdminOrTeacher">
+            <mat-icon>add</mat-icon>
+            <span>Add course</span>
+        </button>
+    </header>
+
+    <form [formGroup]="filtersForm" class="course-list__filters" autocomplete="off">
+        <mat-form-field appearance="outline" class="filters__field filters__field--grow">
+            <mat-label>Search</mat-label>
+            <input matInput formControlName="searchTerm" placeholder="Search by course name" autocomplete="off" />
+            <button mat-icon-button matSuffix type="button" aria-label="Clear search"
+                *ngIf="filtersForm.getRawValue().searchTerm" (click)="filtersForm.patchValue({ searchTerm: '' })">
+                <mat-icon>close</mat-icon>
+            </button>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filters__field">
+            <mat-label>Sort</mat-label>
+            <mat-select formControlName="sortingOption">
+                <mat-option value="">Default</mat-option>
+                <mat-option value="1">Name (A-Z)</mat-option>
+                <mat-option value="2">Name (Z-A)</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <div class="filters__buttons">
+            <button mat-stroked-button type="button" color="primary" (click)="onRefresh()" [disabled]="isLoading()">
+                <mat-icon>refresh</mat-icon>
+                <span>Refresh</span>
+            </button>
+            <button mat-button type="button" (click)="onClearFilters()" [disabled]="isLoading()">
+                Clear
+            </button>
+        </div>
+    </form>
+
+    <section class="course-list__table" *ngIf="!hasError(); else errorState">
+        <div class="table-wrapper">
+            <div class="table-wrapper__overlay" *ngIf="isLoading()">
+                <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+            </div>
+
+            <table mat-table [dataSource]="courses()" class="mat-elevation-z1">
+                <ng-container matColumnDef="title">
+                    <th mat-header-cell *matHeaderCellDef>Course Name</th>
+                    <td mat-cell *matCellDef="let course">
+                        <div class="cell-primary">
+                            <mat-icon>book</mat-icon>
+                            <div>
+                                <span class="cell-primary__title">{{ course.name }}</span>
+                                <span class="cell-primary__subtitle">ID: {{ course.id }}</span>
+                            </div>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="description">
+                    <th mat-header-cell *matHeaderCellDef>Description</th>
+                    <td mat-cell *matCellDef="let course">
+                        <span class="description-text">{{ course.description || '—' }}</span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef class="actions-column">Actions</th>
+                    <td mat-cell *matCellDef="let course" class="actions-column">
+                        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Actions" matTooltip="Actions">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu">
+                            <button mat-menu-item (click)="onViewCourse(course)">
+                                <mat-icon>visibility</mat-icon>
+                                <span>View Details</span>
+                            </button>
+                            <button mat-menu-item (click)="onEditCourse(course)" *ngIf="isAdminOrTeacher">
+                                <mat-icon>edit</mat-icon>
+                                <span>Edit</span>
+                            </button>
+                            <button mat-menu-item (click)="onDeleteCourse(course)" *ngIf="isAdmin">
+                                <mat-icon color="warn">delete</mat-icon>
+                                <span>Delete</span>
+                            </button>
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns; trackBy: trackCourseBy"></tr>
+            </table>
+
+            <div class="empty-state" *ngIf="!isLoading() && courses().length === 0">
+                <mat-icon>menu_book</mat-icon>
+                <h3>No courses found</h3>
+                <p>Try adjusting your filters or add a new course.</p>
+            </div>
+        </div>
+
+        <mat-paginator [length]="totalItems()" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+            [pageSizeOptions]="pageSizeOptions" (page)="onPageChange($event)"
+            aria-label="Course pagination"></mat-paginator>
+    </section>
+
+    <ng-template #errorState>
+        <div class="error-state">
+            <mat-icon>error_outline</mat-icon>
+            <h3>We couldn't load courses</h3>
+            <p>Check your network connection and try again.</p>
+            <button mat-stroked-button color="primary" type="button" (click)="onRefresh()">
+                Retry
+            </button>
+        </div>
+    </ng-template>
+</div>
